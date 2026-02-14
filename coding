@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        padding-top: 60px;
+        overflow: hidden;
+    }
+
+    .container {
+        background: white;
+        width: 420px;
+        margin: auto;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        position: relative;
+        min-height: 250px;
+    }
+
+    h1, h2 {
+        color: #ff4d6d;
+    }
+
+    button {
+        padding: 12px 22px;
+        margin: 10px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .start {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+
+    .no {
+        background: #999;
+        color: white;
+        position: absolute;
+    }
+
+    .option {
+        background: #ffb3c6;
+    }
+
+    .message {
+        color: green;
+        font-weight: bold;
+    }
+
+    .wrong {
+        color: red;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box"></div>
+
+<script>
+
+let name = "JASON"; // 💖 CHANGE NAME HERE
+const box = document.getElementById("box");
+
+loadIntro();
+
+function loadIntro() {
+    box.innerHTML = `
+        <h1>Hey ${name} 💕</h1>
+        <p>I made something special for you…</p>
+        <button class="start" onclick="loadQuestion1()">Start 💌</button>
+    `;
+}
+
+function loadQuestion1() {
+    box.innerHTML = `
+        <h2>Question 1: Where did we meet? 💭</h2>
+        <button class="option" onclick="checkQ1(true)">Mic Up</button>
+        <button class="option" onclick="checkQ1(false)">Femboy Obby</button>
+        <p id="feedback"></p>
+    `;
+}
+
+function checkQ1(correct) {
+    const feedback = document.getElementById("feedback");
+
+    if (correct) {
+        feedback.innerHTML = "🌹 Correct! You won flowers!";
+        feedback.className = "message";
+        setTimeout(loadQuestion2, 1500);
+    } else {
+        feedback.innerHTML = "❌ Wrong answer! Try again 😝";
+        feedback.className = "wrong";
+    }
+}
+
+function loadQuestion2() {
+    box.innerHTML = `
+        <h2>Question 2: What is my favorite word? 😘</h2>
+        <button class="option" onclick="checkQ2(true)">good boi</button>
+        <button class="option" onclick="checkQ2(false)">Femboy</button>
+        <p id="feedback"></p>
+    `;
+}
+
+function checkQ2(correct) {
+    const feedback = document.getElementById("feedback");
+
+    if (correct) {
+        feedback.innerHTML = "💋 Correct! You won a kiss!";
+        feedback.className = "message";
+        setTimeout(loadValentineQuestion, 1500);
+    } else {
+        feedback.innerHTML = "❌ Nopeee! Try again 😏";
+        feedback.className = "wrong";
+    }
+}
+
+function loadValentineQuestion() {
+    box.innerHTML = `
+        <h1>${name}, will you be my Valentine? 💖</h1>
+        <button class="yes" onclick="finalYes()">Yes 💕</button>
+        <button class="no" id="noBtn">No 😢</button>
+    `;
+
+    moveNoButton();
+}
+
+function moveNoButton() {
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", function() {
+        const maxX = box.offsetWidth - 100;
+        const maxY = box.offsetHeight - 50;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+}
+
+function finalYes() {
+    box.innerHTML = `
+        <h1>Yayyyyy ${name}!!! 💖🥰</h1>
+        <p>You are officially my Valentine 💘</p>
+        <p>Forever and always 💕</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
